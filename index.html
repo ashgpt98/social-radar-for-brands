@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Radar · Daily competitor & trend briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* A morning briefing page from a financial paper's social desk.
+   Finding as headline, one chart, sticky tabs, then sections. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#555d63,#a3b0b8);--rule:light-dark(#d9dfe3,#2a3a43);--panel:light-dark(#eef3f5,#16242b);--red:light-dark(#c8102e,#ff4d6a);--slate:light-dark(#2e6f8e,#7fb6d1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--slate)}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.small{font-size:13px;color:var(--mute)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.demo{background:var(--panel);font-size:13px;text-align:center;padding:6px 12px;color:var(--mute)}
+.mast{border-bottom:3px solid var(--ink);padding-block:14px}
+.mast .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.tab{background:var(--red);color:#fff;font:600 13px Inter,sans-serif;padding:3px 8px;margin-right:10px}
+.mast h1{font-size:clamp(24px,3vw,30px);display:inline}
+.lead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.lead h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:14px}
+.lead p{margin:0;max-width:68ch;font-size:17px}
+.moves{border-top:2px solid var(--red);padding-top:10px}
+.moves h3{font-size:20px;margin-bottom:6px}
+.moves ol{margin:0;padding-left:20px}.moves li{margin:8px 0}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
+.chart{padding-top:0}
+.chart h3{font-size:22px;margin-bottom:4px}
+.mix{display:flex;height:56px;margin:14px 0 8px;border-radius:2px;overflow:hidden}
+.mix div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:18px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14px}
+.row .bar{display:flex;height:16px;background:var(--panel)}
+.row .bar div{height:100%}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.row{grid-template-columns:7em minmax(0,1fr) 2em}}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
+nav.tabs .wrap{display:flex;overflow-x:auto;gap:4px;padding:0 max(5vw,16px)}
+nav.tabs a{flex:none;padding:14px 12px;text-decoration:none;color:var(--mute);font-weight:500;border-bottom:3px solid transparent;min-height:44px}
+nav.tabs a[aria-current]{color:var(--ink);border-color:var(--red)}
+.view{display:none}.view.on{display:block}
+.sec h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.sec>.wrap>.small{margin-bottom:18px}
+.wa{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+.wa pre{white-space:pre-wrap;font:15px/1.55 Inter,sans-serif;background:var(--panel);padding:18px;margin:0;border-left:3px solid var(--slate)}
+.btn{background:var(--ink);color:var(--bg);border:0;padding:10px 16px;min-height:44px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.list{list-style:none;padding:0;margin:0}.list li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.when{font-size:13px;color:var(--mute);white-space:nowrap;margin-right:8px}
+@media(max-width:760px){.wa{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:8px 14px;min-height:44px;border-radius:22px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px}
+.item{border-top:1px solid var(--rule);padding:14px 0 18px}
+.item .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mute)}
+.item .brand{font-weight:600;color:var(--ink)}
+.item h3{font-size:19px;margin:6px 0}
+.item p{margin:6px 0;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;color:#fff;background:var(--c)}
+.angle{border-left:3px solid var(--red);padding-left:10px;font-size:15px}
+.ww{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.ww h3{font-size:22px;padding-bottom:6px;border-bottom:3px solid var(--c);margin-bottom:4px}
+.ww .pt{font-weight:600;margin:0}.ww .ev{margin:4px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:760px){.ww{grid-template-columns:minmax(0,1fr)}}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.idea{background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px}
+.idea .num{font:600 30px/1 "Source Serif 4",serif;color:var(--red)}
+.idea h3{font-size:21px}
+.idea .hook{font-family:"Source Serif 4",serif;font-size:18px;margin:0}
+.idea dl{margin:0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 10px;font-size:14px}
+.idea dt{color:var(--mute)}.idea dd{margin:0}
+.idea .btn{align-self:flex-start;margin-top:auto}
+.tr{width:100%;border-collapse:collapse;font-size:15px}
+.tr th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.tr td{border-bottom:1px solid var(--rule);padding:12px 10px 12px 0;vertical-align:top}
+.tr td:first-child{font-weight:600;width:22%}
+.fit{font-weight:600;white-space:nowrap}
+@media(max-width:700px){.tr thead{display:none}.tr tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}.tr td{border:0;padding:3px 0;width:auto!important}.tr td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:500}}
+.ip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.ipc{border-top:1px solid var(--rule);padding:12px 0}
+.ipc b{font-family:"Source Serif 4",serif;font-size:19px}
+.ipc p{margin:4px 0;font-size:15px}
+@media(max-width:760px){.ip{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo">Demo edition with fictional brands and sample data. The production version refreshes daily for a real client.</div>
+<header class="mast band"><div class="wrap"><div><span class="tab" id="brandtag">NW</span><h1>Social Radar</h1></div><div class="small" id="edition">Loading today's edition…</div></div></header>
+<section class="band" id="top"><div class="wrap lead"><div><h2 id="headline"></h2><p id="summary"></p></div><aside class="moves"><h3>Three moves this week</h3><ol id="moves"></ol></aside></div></section>
+
+<section class="band chart" id="mix-chart"><div class="wrap"><h3 id="mixtitle">What competitors are talking about</h3><div class="small">Share of tracked competitor items by theme. Based on public PR, news and published content, not measured engagement.</div><div class="mix" id="mix"></div><div class="legend" id="legend"></div><div class="rows" id="grouprows"></div></div></section>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+<section class="band sec view" id="v-brief"><div class="wrap"><h2>Share with the client</h2><div class="small">Ready to paste into the client WhatsApp group.</div><div class="wa"><div><pre id="wa"></pre><p><button class="btn" id="copywa">Copy WhatsApp update</button></p></div><div><h3>Our brand's recent news</h3><ul class="list" id="ownrecent"></ul><h3 style="margin-top:24px">Past editions</h3><ul class="list" id="history"></ul></div></div></div></section>
+
+<section class="band sec view" id="v-competitors"><div class="wrap"><h2>Competitor pulse</h2><div class="small">PR, launches, campaigns and content series from each peer group, newest first. Each card carries our angle.</div><div class="filters" id="gfilter"></div><div class="filters" id="tfilter"></div><div class="feed" id="feed"></div></div></section>
+
+<section class="band sec view" id="v-working"><div class="wrap"><h2>What's working, what isn't</h2><div class="small">Read across competitor activity and platform research this week. Signals, not measured performance.</div><div class="ww"><div style="--c:var(--slate)"><h3>Working</h3><ul class="list" id="work"></ul></div><div style="--c:var(--red)"><h3>Not working</h3><ul class="list" id="notwork"></ul></div></div></div></section>
+
+<section class="band sec view" id="v-ideas"><div class="wrap"><h2>Post ideas for today</h2><div class="small">LinkedIn first. Every idea respects the brand's creative rules and carries a compliance note.</div><div class="ideas" id="ideas"></div></div></section>
+
+<section class="band sec view" id="v-trends"><div class="wrap"><h2>Trending on social, and what we can do with it</h2><div class="small">Platform formats, cultural moments and AI trends, each with an execution idea and a brand-fit call.</div><table class="tr"><thead><tr><th>Trend</th><th>What's happening</th><th>Our execution</th><th>Fit</th></tr></thead><tbody id="trends"></tbody></table></div></section>
+
+<section class="band sec view" id="v-ips"><div class="wrap"><h2>Content IPs: theirs and ours</h2><div class="small">Named, recurring series that build habit, and series ready to pilot.</div><div class="ip"><div><h3>Competitor IPs</h3><div id="ipc"></div></div><div><h3>Proposed IPs</h3><div id="ipl"></div></div></div></div></section>
+
+<footer class="band small"><div class="wrap">Refreshed every morning by a scheduled Claude task that researches public web sources (press, competitor sites, platform and trend blogs) and rewrites <code>data.json</code>. Engagement numbers are not scraped.</div></footer>
+
+<script>
+{
+const C=["#c8102e","#2e6f8e","#121212","#8a9aa5","#b8860b","#5b8c5a"];
+const TABS=[["brief","Morning brief"],["competitors","Competitors"],["working","Working / not"],["ideas","Ideas"],["trends","Trends"],["ips","IPs & formats"]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https?:\/\//.test(u||"")?esc(u):"";
+const $=id=>document.getElementById(id);
+const fmt=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");if(!m)return esc(d);return new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+let D,gSel="All",tSel="All";
+function colorOf(t){const i=D.themes.indexOf(t);return C[(i<0?5:i)%C.length]}
+function tabs(){
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join("");
+  const show=()=>{const k=(location.hash||"#brief").slice(1);const ok=TABS.some(t=>t[0]===k)?k:"brief";
+    document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+ok));
+    document.querySelectorAll("#tabs a").forEach(a=>a.dataset.k===ok?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))};
+  addEventListener("hashchange",show);show();
+}
+function chart(){
+  const f=D.feed,n=f.length;
+  const counts=D.themes.map(t=>({t,c:f.filter(x=>x.theme===t).length})).filter(x=>x.c);
+  const top=[...counts].sort((a,b)=>b.c-a.c)[0];
+  $("mixtitle").textContent=top?`${top.t} leads: ${Math.round(top.c/n*100)}% of ${n} competitor items tracked`:"What competitors are talking about";
+  $("mix").innerHTML=counts.map(x=>`<div style="flex:${x.c};background:${colorOf(x.t)}" title="${esc(x.t)}: ${x.c}">${x.c/n>.12?Math.round(x.c/n*100)+"%":""}</div>`).join("");
+  $("legend").innerHTML=counts.map(x=>`<span style="--c:${colorOf(x.t)}">${esc(x.t)} (${x.c})</span>`).join("");
+  const max=Math.max(...D.groups.map(g=>f.filter(x=>x.group===g).length),1);
+  $("grouprows").innerHTML=D.groups.map(g=>{const its=f.filter(x=>x.group===g);
+    return `<div class="row"><span>${esc(g)}</span><div class="bar">${D.themes.map(t=>{const c=its.filter(x=>x.theme===t).length;return c?`<div style="width:${c/max*100}%;background:${colorOf(t)}" title="${esc(t)}: ${c}"></div>`:""}).join("")}</div><b>${its.length}</b></div>`}).join("");
+}
+function feed(){
+  const chips=(id,arr,sel,set)=>{$(id).innerHTML=["All",...arr].map(v=>`<button class="chip" aria-pressed="${v===sel}" data-v="${esc(v)}">${esc(v)}</button>`).join("");
+    $(id).onclick=e=>{const b=e.target.closest("button");if(b){set(b.dataset.v);feed()}}};
+  chips("gfilter",D.groups,gSel,v=>gSel=v);chips("tfilter",D.themes,tSel,v=>tSel=v);
+  const items=D.feed.filter(x=>(gSel==="All"||x.group===gSel)&&(tSel==="All"||x.theme===tSel)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $("feed").innerHTML=items.length?items.map(x=>`<article class="item"><div class="meta"><span class="brand">${esc(x.brand)}</span><span>${esc(x.group)}</span><span>${fmt(x.date)}</span></div>
+    <h3>${safe(x.url)?`<a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}</h3>
+    <div><span class="tag" style="--c:${colorOf(x.theme)}">${esc(x.theme)}</span> <span class="small">${esc(x.format)} · ${esc(x.platform)}</span></div>
+    <p>${esc(x.what)}</p><p class="angle"><b>Our angle:</b> ${esc(x.our_angle)}</p></article>`).join(""):`<p class="small">Nothing tracked for this filter today.</p>`;
+}
+function li(x){return `<li><p class="pt">${esc(x.point)}</p><p class="ev">${esc(x.evidence)}</p></li>`}
+function ideas(){
+  $("ideas").innerHTML=D.ideas.map((x,i)=>`<article class="idea"><span class="num">${i+1}</span><h3>${esc(x.title)}</h3><p class="hook">“${esc(x.hook)}”</p>
+  <dl><dt>Format</dt><dd>${esc(x.format)}</dd><dt>Platform</dt><dd>${esc(x.platform)}</dd><dt>Pillar</dt><dd>${esc(x.pillar)}</dd><dt>Execution</dt><dd>${esc(x.execution)}</dd><dt>Why now</dt><dd>${esc(x.why_now)}</dd><dt>Effort</dt><dd>${esc(x.effort)}</dd><dt>Compliance</dt><dd>${esc(x.compliance)}</dd></dl>
+  <button class="btn ghost" data-i="${i}">Copy idea</button></article>`).join("");
+  $("ideas").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;const x=D.ideas[+b.dataset.i];
+    copy(`${x.title}\nHook: ${x.hook}\nFormat: ${x.format} (${x.platform})\nExecution: ${x.execution}\nWhy now: ${x.why_now}\nCompliance: ${x.compliance}`,b)};
+}
+function copy(t,b){const old=b.textContent;navigator.clipboard?.writeText(t).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent=old,1500)},()=>{b.textContent="Select and copy manually";setTimeout(()=>b.textContent=old,2500)})}
+function render(){
+  const e=D.edition;
+  $("brandtag").textContent=D.brand.short;
+  $("edition").textContent=`${D.brand.name} · ${e.label}`;
+  $("headline").textContent=e.headline;$("summary").textContent=e.summary;
+  $("moves").innerHTML=D.top_moves.map(m=>`<li>${esc(m)}</li>`).join("");
+  chart();
+  $("wa").textContent=D.whatsapp;
+  $("copywa").onclick=ev=>copy(D.whatsapp,ev.currentTarget);
+  $("ownrecent").innerHTML=D.own_recent.map(x=>`<li><span class="when">${fmt(x.date)}</span>${esc(x.title)}</li>`).join("");
+  $("history").innerHTML=D.history.slice(0,14).map(x=>`<li><span class="when">${fmt(x.date)}</span>${esc(x.headline)}</li>`).join("");
+  feed();
+  $("work").innerHTML=D.working.map(li).join("");$("notwork").innerHTML=D.not_working.map(li).join("");
+  ideas();
+  const fc={High:"var(--slate)",Medium:"var(--ink)",Low:"var(--mute)",Skip:"var(--red)"};
+  $("trends").innerHTML=D.trends.map(x=>`<tr><td data-l="Trend">${esc(x.name)}<div class="small">${esc(x.type)} · ${esc(x.status)}</div></td><td data-l="What's happening">${esc(x.what)}</td><td data-l="Our execution">${esc(x.our_idea)}</td><td data-l="Fit" class="fit" style="color:${fc[x.fit]||"inherit"}">${esc(x.fit)}</td></tr>`).join("");
+  $("ipc").innerHTML=D.ips.competitor.map(x=>`<div class="ipc"><b>${esc(x.name)}</b> <span class="small">${esc(x.brand)} · ${esc(x.format)}</span><p>${esc(x.lesson)}</p></div>`).join("");
+  $("ipl").innerHTML=D.ips.ours.map(x=>`<div class="ipc"><b>${esc(x.name)}</b> <span class="small">${esc(x.format)} · ${esc(x.cadence)}</span><p>${esc(x.concept)}</p><p class="small">Pilot: ${esc(x.pilot)}</p></div>`).join("");
+}
+tabs();
+fetch("data.json?v="+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{D=d;render()}).catch(err=>{$("edition").textContent="Couldn't load data.json. Serve the folder over http (see README).";console.error(err)});
+}
+</script>
+</body>
+</html>

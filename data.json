@@ -1,0 +1,63 @@
+{
+  "brand": { "short": "NW", "name": "Northwind Private Wealth (fictional demo brand)" },
+  "edition": {
+    "label": "Demo edition · Monday",
+    "generated_at": "2026-12-07T02:00:00Z",
+    "headline": "Peers are trading product pushes for year-end outlook content, and the outlook carousel is the format doing the heavy lifting",
+    "summary": "Most of what peers published in the last seven days was year-end market outlook material, packaged as LinkedIn carousels and short analyst videos. Family-office and succession content is the gap nobody is filling well, and that is where Northwind can lead before the January rush."
+  },
+  "top_moves": [
+    "Turn the house view for 2027 into a 6-slide carousel with one chart per slide, before peers saturate the feed",
+    "Pilot a fortnightly 'Ask the CIO' 45-second video series answering one client question",
+    "Own succession planning for family businesses with a three-post series in early January"
+  ],
+  "groups": ["Global", "Asia / Singapore", "India", "UAE"],
+  "themes": ["Market outlook", "Thought leadership", "Product & launch", "Culture & people", "Events", "ESG"],
+  "feed": [
+    { "brand": "Halcyon Global Advisors", "group": "Global", "date": "2026-12-06", "title": "2027 Outlook: 'Rates, regimes and resilience'", "theme": "Market outlook", "format": "Carousel", "platform": "LinkedIn", "url": "", "what": "Eight-slide carousel, one chart per slide, closing on a link to the full PDF.", "our_angle": "Answer with a shorter, more opinionated view: three calls, each with a 'what we'd do' line." },
+    { "brand": "Halcyon Global Advisors", "group": "Global", "date": "2026-12-03", "title": "CIO on video: three surprises for next year", "theme": "Thought leadership", "format": "Talking-head video, 60s", "platform": "LinkedIn", "url": "", "what": "Studio-shot, captioned, no B-roll. High comment count relative to the page's usual posts.", "our_angle": "Our CIO can do this in a lighter, walk-and-talk format that feels less staged." },
+    { "brand": "Straits Capital Partners", "group": "Asia / Singapore", "date": "2026-12-05", "title": "Family office forum recap", "theme": "Events", "format": "Photo carousel", "platform": "LinkedIn", "url": "", "what": "Event photos with speaker quotes overlaid.", "our_angle": "Recaps are low value; we should post the single sharpest insight from an event as a quote card instead." },
+    { "brand": "Straits Capital Partners", "group": "Asia / Singapore", "date": "2026-12-02", "title": "Launch of a private credit feeder fund", "theme": "Product & launch", "format": "Static + press release", "platform": "LinkedIn", "url": "", "what": "Product announcement with a regulatory disclaimer block.", "our_angle": "Nothing to copy, but a signal that private credit education content will be in demand." },
+    { "brand": "Kaveri Wealth", "group": "India", "date": "2026-12-06", "title": "Why HNIs are rethinking real estate allocation", "theme": "Thought leadership", "format": "Article + carousel", "platform": "LinkedIn", "url": "", "what": "Data-led article repackaged as a five-slide carousel.", "our_angle": "Strong format. Our equivalent could cover global diversification for Indian families." },
+    { "brand": "Kaveri Wealth", "group": "India", "date": "2026-12-01", "title": "Team volunteering day", "theme": "Culture & people", "format": "Reel", "platform": "Instagram", "url": "", "what": "Fast-cut reel of an employee volunteering day.", "our_angle": "Good employer-brand content; fits our EVP pillar." },
+    { "brand": "Gulf Meridian Bank Private", "group": "UAE", "date": "2026-12-04", "title": "UAE National Day message", "theme": "Culture & people", "format": "Video, 20s", "platform": "Instagram", "url": "", "what": "Cinematic skyline montage with a short message.", "our_angle": "Festive posts that say something specific beat generic montages; keep ours metaphor-led." },
+    { "brand": "Gulf Meridian Bank Private", "group": "UAE", "date": "2026-12-02", "title": "2027 outlook webinar invite", "theme": "Market outlook", "format": "Static", "platform": "LinkedIn", "url": "", "what": "Registration-led static with speaker headshots.", "our_angle": "Webinar invites underperform without a teaser; lead with one provocative chart." },
+    { "brand": "Halcyon Global Advisors", "group": "Global", "date": "2026-11-30", "title": "Sustainable portfolios: what changed in 2026", "theme": "ESG", "format": "Long-form article", "platform": "Website", "url": "", "what": "Research piece with a balanced, non-promotional tone.", "our_angle": "Low priority for our audience this quarter." },
+    { "brand": "Straits Capital Partners", "group": "Asia / Singapore", "date": "2026-11-29", "title": "Five charts that explained 2026", "theme": "Market outlook", "format": "Carousel", "platform": "LinkedIn", "url": "", "what": "Year-in-review carousel with minimal text per slide.", "our_angle": "Year-in-review is crowded; a forward-looking piece will stand out more." }
+  ],
+  "working": [
+    { "point": "One chart per slide carousels", "evidence": "The outlook carousels with a single chart and one-line takeaway per slide are the most reshared peer posts this week." },
+    { "point": "Executives on camera, captioned", "evidence": "Short CIO videos draw more comments than static outlook posts on the same pages." }
+  ],
+  "not_working": [
+    { "point": "Event photo dumps", "evidence": "Event recap carousels with group photos get little engagement beyond employees." },
+    { "point": "Generic festive montages", "evidence": "Skyline-and-music festive videos blend together; nothing about them is ownable." }
+  ],
+  "ideas": [
+    { "title": "Three calls for 2027", "hook": "We could be wrong on one of these. Here are all three anyway.", "format": "Carousel, 6 slides", "platform": "LinkedIn", "pillar": "Insight", "execution": "One call per two slides: the call, then 'what we'd do'. Brand colours, no stock photos.", "why_now": "Peers are publishing long outlooks; a short, opinionated one cuts through.", "effort": "Medium", "compliance": "Add standard 'not investment advice' line; no performance promises." },
+    { "title": "Ask the CIO, episode 1", "hook": "A client asked: should I wait for rate cuts before investing?", "format": "Video, 45s", "platform": "LinkedIn", "pillar": "Insight", "execution": "Walk-and-talk on a phone gimbal, burned-in captions, one question per episode.", "why_now": "Question-led video is the format peers are winning with.", "effort": "Low", "compliance": "Script reviewed by compliance; avoid specific product names." },
+    { "title": "The succession conversation", "hook": "The hardest meeting in a family business isn't with the bank.", "format": "Static quote card", "platform": "LinkedIn", "pillar": "Family & legacy", "execution": "Typographic card, warm neutral palette, link to a longer article.", "why_now": "No peer owns succession content this month.", "effort": "Low", "compliance": "General education only." }
+  ],
+  "trends": [
+    { "name": "Faceless explainer carousels", "type": "Format", "status": "Rising", "what": "Text-and-chart carousels with no people, popular for finance education on LinkedIn.", "our_idea": "Monthly 'one chart' series from the research team.", "fit": "High" },
+    { "name": "Year-in-review 'Wrapped' posts", "type": "Cultural moment", "status": "Peaking", "what": "Brands borrowing the music-app year-end recap format.", "our_idea": "Skip; feels off-brand for private wealth.", "fit": "Skip" },
+    { "name": "AI-assisted research summaries", "type": "AI trend", "status": "Rising", "what": "Firms posting AI-summarised takeaways of long reports.", "our_idea": "Human-written summary with a clear 'written by our analysts' signal.", "fit": "Medium" }
+  ],
+  "ips": {
+    "competitor": [
+      { "name": "Monday Market Minute", "brand": "Halcyon Global Advisors", "format": "Video, weekly", "lesson": "A fixed day and a fixed length build a habit in the audience." }
+    ],
+    "ours": [
+      { "name": "Ask the CIO", "format": "Video, 45s", "cadence": "Fortnightly", "concept": "One real client question, answered plainly.", "pilot": "Three episodes in January, review comments and saves." },
+      { "name": "Legacy Letters", "format": "Carousel", "cadence": "Monthly", "concept": "Succession and family-governance lessons, written as short letters.", "pilot": "One post in January." }
+    ]
+  },
+  "own_recent": [
+    { "date": "2026-12-03", "title": "Northwind published its 2027 house view (demo)" }
+  ],
+  "history": [
+    { "date": "2026-12-06", "headline": "Outlook season starts early; carousels dominate" },
+    { "date": "2026-12-05", "headline": "Event recaps fill the feed, little engagement" }
+  ],
+  "whatsapp": "Good morning team. Today's Social Radar:\n\n1. Peers have moved to 2027 outlook content, mostly as one-chart-per-slide carousels on LinkedIn.\n2. Short CIO videos are drawing the most comments.\n3. Nobody is covering family succession well, which is our opening.\n\nSuggested this week: 'Three calls for 2027' carousel + pilot 'Ask the CIO'. Full page in the dashboard link."
+}
